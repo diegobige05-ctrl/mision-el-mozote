@@ -294,6 +294,19 @@ h2.titular.gigante { font-size: clamp(4.4rem, 18vw, 12.5rem); line-height: .8; }
   .card p { font-size: .95rem; }
 }
 
+/* La voz de Álvaro, repartida por toda la página */
+.voz { margin: 0; display: grid; gap: 10px; padding-left: 20px; border-left: 3px solid var(--oro); max-width: 40em; min-width: 0; }
+.voz blockquote { margin: 0; font: italic 400 clamp(1.45rem, 3vw, 2.1rem)/1.2 var(--serif); letter-spacing: -0.01em; color: var(--tinta); }
+.voz figcaption { font: 700 .72rem/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--gris); }
+.voz-grande { grid-column: 1 / -1; max-width: 46em; }
+.voz-grande blockquote { font-size: clamp(1.8rem, 4.4vw, 3.2rem); line-height: 1.1; }
+.voz-clara blockquote { color: var(--blanco); }
+.voz-clara figcaption { color: rgba(255, 255, 255, .78); }
+.cifras + .voz, .paradas + .voz { margin-top: clamp(40px, 6vw, 64px); }
+.mozote-texto .voz { margin-top: 8px; }
+.contacto .voz { margin-top: 10px; }
+.pie-frase { flex-basis: 100%; font: italic 400 clamp(1.4rem, 3vw, 1.9rem)/1.2 var(--serif); color: var(--tinta); margin-bottom: 8px; }
+
 /* Vídeo */
 .video-sec { padding-top: 0; }
 .video-caja { position: relative; border-radius: var(--r); overflow: hidden; background: var(--tinta); box-shadow: 0 24px 60px -24px rgba(12, 21, 37, .45); }
@@ -429,6 +442,10 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
         <li><strong>18–26</strong><span>años</span></li>
         <li><strong>4</strong><span>semanas de misión</span></li>
       </ul>
+      <figure class="voz">
+        <blockquote>«Eso es lo que hacen las misiones. No te dan una experiencia privada que guardas para ti. Te dan una memoria compartida que se puede sostener entre varios.»</blockquote>
+        <figcaption>Álvaro, misionero en El Mozote</figcaption>
+      </figure>
       <div class="trio">
         <img src="img/selfie-pickup.jpg" width="1000" height="750" alt="Seis misioneros sonríen en la parte trasera de una camioneta" decoding="async" loading="lazy">
         <img src="img/guitarras.jpg" width="750" height="1000" alt="Misioneros tocan la guitarra sentados en una escalera" decoding="async" loading="lazy">
@@ -463,6 +480,10 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
         <li><span class="chip">1 semana</span><strong>Ilopango</strong><span class="donde">Junto a San Salvador, la capital</span></li>
         <li class="destino"><span class="chip">3 semanas</span><strong>El Mozote</strong><span class="donde">Morazán, al nordeste del país</span></li>
       </ol>
+      <figure class="voz">
+        <blockquote>«El camino ya estaba preparado antes de que yo decidiera caminar.»</blockquote>
+        <figcaption>Álvaro, misionero en El Mozote</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -480,12 +501,20 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
         <p class="eyebrow">Diciembre de 1981</p>
         <p class="grande">Durante la guerra civil, el ejército salvadoreño asesinó a cientos de personas en El Mozote y en los caseríos de alrededor. Mataron a familias enteras.</p>
         <p>Se considera la mayor masacre de la historia reciente de América Latina. Más de cuarenta años después, el pueblo sigue cargando con esa herida.</p>
+        <figure class="voz">
+          <blockquote>«Fui a un sitio donde el suelo tiene memoria.»</blockquote>
+          <figcaption>Álvaro, misionero en El Mozote</figcaption>
+        </figure>
       </div>
       <div class="mozote-cifras">
         <div><strong>988</strong><span>personas asesinadas</span></div>
         <div><strong>558</strong><span>eran niños</span></div>
         <p class="fuente">Censo del Gobierno de El Salvador, 2017</p>
       </div>
+      <figure class="voz voz-grande">
+        <blockquote>«En El Mozote la resurrección es un hecho geográfico. Es que el sitio sigue ahí. Es que la gente sigue ahí. Es que hay niños, y clases, y rosarios los viernes por la noche.»</blockquote>
+        <figcaption>Álvaro, misionero en El Mozote</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -501,6 +530,11 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
           <h2 class="titular">Adoración <span class="serif">día y noche</span></h2>
           <p>En El Mozote viven las <b>hermanas de Communio Sanctorum</b>. Cuidan una capilla de adoración perpetua, donde Jesús está expuesto a todas horas.</p>
           <p>Nosotros las ayudamos a sostener la <b>adoración por las noches</b>. Delante del Santísimo rezamos por quienes murieron en la masacre y en reparación por los pecados.</p>
+          <p>Y ellas rezan por los misioneros antes de conocerlos: al grupo de Álvaro lo llevaban dos años encomendando cuando llegó.</p>
+          <figure class="voz">
+            <blockquote>«Para que en el lugar exacto donde ocurrió lo que ocurrió, alguien le diga a Dios: aquí estamos. Todavía aquí.»</blockquote>
+            <figcaption>Álvaro, sobre la adoración perpetua</figcaption>
+          </figure>
         </div>
       </div>
       <figure class="cita">
@@ -521,27 +555,27 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
         <li class="card grande-c">
           <img src="img/camino-tarde.jpg" width="750" height="1000" alt="Misioneros caminan al atardecer con almohadas y una guitarra" decoding="async" loading="lazy">
           <span class="sello">Lo más importante</span>
-          <div class="card-txt"><h3>Adoración nocturna</h3><p>Por turnos, acompañamos a Jesús en la capilla durante la noche.</p></div>
+          <div class="card-txt"><h3>Adoración nocturna</h3><p>Por turnos, noche tras noche, para que el Santísimo nunca esté solo.</p></div>
         </li>
         <li class="card">
           <img src="img/visita-familia.jpg" width="750" height="1000" alt="Misioneros conversan con una familia junto a su casa" decoding="async" loading="lazy">
-          <div class="card-txt"><h3>Visitas a familias</h3><p>Entramos en las casas, escuchamos y rezamos con cada familia.</p></div>
+          <div class="card-txt"><h3>Visitas a familias</h3><p>Nos abren la puerta de su casa y nos reciben como a hijos.</p></div>
         </li>
         <li class="card">
           <img src="img/catequesis.jpg" width="750" height="1000" alt="Un misionero habla con varios niños sentados en el césped" decoding="async" loading="lazy">
-          <div class="card-txt"><h3>Catequesis</h3><p>Con niños, jóvenes y adultos.</p></div>
+          <div class="card-txt"><h3>Catequesis</h3><p>Del primer Padre nuestro al rosario entero.</p></div>
         </li>
         <li class="card">
           <img src="img/monaguillos.jpg" width="1000" height="750" alt="Misioneros, monaguillos y sacerdote delante del altar" decoding="async" loading="lazy">
-          <div class="card-txt"><h3>Misas y comunión</h3><p>Celebramos con la comunidad y llevamos la comunión.</p></div>
+          <div class="card-txt"><h3>Misas y comunión</h3><p>Llevamos la comunión, con reverencia, a quien no puede salir de casa.</p></div>
         </li>
         <li class="card">
           <img src="img/pinata.jpg" width="750" height="1000" alt="Niños esperan su turno para romper una piñata" decoding="async" loading="lazy">
-          <div class="card-txt"><h3>Con los niños</h3><p>Juegos, piñatas y tardes enteras con los más pequeños.</p></div>
+          <div class="card-txt"><h3>Con los niños</h3><p>Juegos y piñatas, y ganarse su atención para rezar juntos.</p></div>
         </li>
         <li class="card ancha">
           <img src="img/bailes.jpg" width="1000" height="750" alt="Niñas con vestidos típicos salvadoreños bailan junto a las misioneras" decoding="async" loading="lazy">
-          <div class="card-txt"><h3>Cantar, bailar y jugar</h3><p>Guitarras, bailes típicos y mucha fiesta con el pueblo.</p></div>
+          <div class="card-txt"><h3>Cantar, bailar y jugar</h3><p>Guitarras, bailes típicos y una alegría que se contagia.</p></div>
         </li>
       </ul>
     </div>
@@ -552,13 +586,8 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
       <div class="cab">
         <p class="eyebrow">Testimonio</p>
         <h2 class="titular">Lo que se vive <span class="serif">allí</span></h2>
-        <p class="cab-texto">Álvaro fue de misión a El Mozote hace dos años. Esto es lo que se trajo de vuelta.</p>
+        <p class="cab-texto">Álvaro fue de misión a El Mozote hace dos años. Sus palabras acompañan toda esta página. Aquí van tres momentos que se trajo de vuelta.</p>
       </div>
-
-      <figure class="frase">
-        <blockquote><span>«</span>El camino ya estaba preparado antes de que yo decidiera caminar.<span>»</span></blockquote>
-        <figcaption>Antes de que llegaran, las hermanas llevaban dos años rezando por ellos.</figcaption>
-      </figure>
 
       <ul class="momentos">
         <li>
@@ -579,12 +608,6 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
         <p>No es una misión de cosas espectaculares. Es estar disponibles cada día: dar bien una catequesis, acompañar a un mayor, llevar la comunión con cariño. Y descubrir que la gente de El Mozote, con su fe y su alegría, nos da mucho más de lo que llevamos.</p>
         <p class="leccion-cita">«Éramos nosotros los que necesitábamos ir.»</p>
       </div>
-
-      <div class="cierre">
-        <p class="cierre-frase">«Solo hace falta decir que sí.»</p>
-        <p class="cierre-firma">Álvaro, misionero en El Mozote</p>
-        <a class="btn btn-azul" href="#contacto">Quiero ir</a>
-      </div>
     </div>
   </section>
 
@@ -593,6 +616,10 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
       <div class="cab">
         <p class="eyebrow">Fotos</p>
         <h2 class="titular">La última <span class="serif">misión</span></h2>
+        <figure class="voz">
+          <blockquote>«Eso es lo que fui a ver este verano. Eso es lo que os invito a ver.»</blockquote>
+          <figcaption>Álvaro, misionero en El Mozote</figcaption>
+        </figure>
       </div>
       <div class="mosaico">
         <button class="m-grande" type="button" aria-label="Ampliar foto"><img src="img/iglesia-final.jpg" width="1000" height="750" alt="El grupo de misioneros con sacerdotes y una religiosa delante del altar" decoding="async" loading="lazy"></button>
@@ -611,6 +638,10 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
         <p class="eyebrow">Contacto</p>
         <h2 class="titular">Escríbenos <span class="serif">sin miedo</span></h2>
         <p class="cab-texto">¿Quieres saber más de la misión, venir el próximo verano o ayudarnos? Habla con cualquiera de nosotros.</p>
+        <figure class="voz voz-clara">
+          <blockquote>«Las monjas llevan tiempo rezando por vosotros. Solo hace falta decir que sí.»</blockquote>
+          <figcaption>Álvaro, misionero en El Mozote</figcaption>
+        </figure>
       </div>
       <div class="personas">
         <article class="persona">
@@ -646,6 +677,7 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
   <div class="franja" aria-hidden="true"></div>
   <div class="pie">
     <div class="wrap pie-in">
+      <p class="pie-frase">«Y dentro de la capilla, alguien que no se rinde.»</p>
       <a class="logo" href="#inicio">
         <svg viewBox="0 0 18 22" aria-hidden="true"><path fill="currentColor" d="M7 0h4v6h7v4h-7v12H7V10H0V6h7z"/></svg>
         Misión El Mozote
