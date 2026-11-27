@@ -305,7 +305,7 @@ h2.titular.gigante { font-size: clamp(4.4rem, 18vw, 12.5rem); line-height: .8; }
 .act-fotos { display: grid; gap: 10px; min-width: 0; }
 .act-fotos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
 .act-fotos.par { grid-template-columns: 1fr 1fr; }
-.act-fotos.par img { aspect-ratio: 3 / 4; }
+.act-fotos.par img { aspect-ratio: 1; }
 .act-txt { display: grid; gap: 12px; justify-items: start; min-width: 0; }
 .act-tag {
   font: 700 .74rem/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--azul);
@@ -317,6 +317,7 @@ h2.titular.gigante { font-size: clamp(4.4rem, 18vw, 12.5rem); line-height: .8; }
   .act { grid-template-columns: 1.15fr 1fr; gap: 64px; }
   .act:nth-child(even) .act-fotos { order: 2; }
   .act-fotos img { aspect-ratio: 5 / 4; }
+  .act-fotos.par img { aspect-ratio: 1; }
 }
 
 /* Testimonio */
@@ -402,8 +403,19 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
 .pie { padding-block: 36px 44px; }
 .pie-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; color: var(--gris); font-size: .92rem; }
 .pie-frase { flex-basis: 100%; font: italic 400 clamp(1.4rem, 3vw, 1.9rem)/1.2 var(--serif); color: var(--tinta); margin-bottom: 8px; }
-.pie .logo { color: var(--tinta); }
-.pie .logo svg { color: var(--azul); }
+.logo-pie img { height: 92px; width: auto; }
+.pie-mision strong { color: var(--tinta); }
+.logo-dm { display: block; flex: none; }
+.logo-dm img { height: 60px; width: auto; filter: drop-shadow(0 2px 10px rgba(6, 12, 28, .35)); }
+@media (min-width: 900px) { .logo-dm img { height: 78px; } }
+
+/* Fotos del viaje */
+.viaje-fotos { margin: clamp(44px, 6vw, 72px) 0 0; display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.viaje-fotos figure { margin: 0; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.viaje-fotos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); }
+.viaje-fotos figcaption { font-size: .92rem; color: var(--gris); line-height: 1.4; }
+@media (min-width: 860px) { .viaje-fotos { grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; } .viaje-fotos img { aspect-ratio: 5 / 4; } }
+.viaje-fotos + .voz { margin-top: clamp(44px, 6vw, 72px); }
 </style>
 </head>
 <body>
@@ -416,9 +428,8 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
   </div>
 
   <div class="wrap barra">
-    <a class="logo" href="#inicio">
-      <svg viewBox="0 0 18 22" aria-hidden="true"><path fill="currentColor" d="M7 0h4v6h7v4h-7v12H7V10H0V6h7z"/></svg>
-      Misión El Mozote
+    <a class="logo-dm" href="#inicio">
+      <img src="img/logo-blanco.svg" width="250" height="175" alt="Delegación de Misiones · Diócesis de Getafe">
     </a>
     <nav class="menu" aria-label="Secciones">
       <a href="#nosotros">Quiénes somos</a>
@@ -497,6 +508,16 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
         <li><span class="chip">1 semana</span><strong>Ilopango</strong><span class="donde">Junto a San Salvador, a orillas del lago más grande del país</span></li>
         <li class="destino"><span class="chip">3 semanas</span><strong>El Mozote</strong><span class="donde">En Morazán, a unas cuatro horas de la capital</span></li>
       </ol>
+      <div class="viaje-fotos">
+        <figure>
+          <img src="img/romero.jpg" width="900" height="1200" alt="Misa en el altar donde fue asesinado san Óscar Romero, con un gran crucifijo y flores" decoding="async" loading="lazy">
+          <figcaption>En San Salvador, misa en el altar donde san Óscar Romero dio la vida por su pueblo.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/amanecer.jpg" width="900" height="1200" alt="Amanecer sobre las montañas de Morazán, con una casa de tejado rojo" decoding="async" loading="lazy">
+          <figcaption>Amanecer entre las montañas de Morazán.</figcaption>
+        </figure>
+      </div>
       <figure class="voz">
         <blockquote>«El camino ya estaba preparado antes de que yo decidiera caminar.»</blockquote>
         <figcaption>Un misionero, al volver</figcaption>
@@ -541,8 +562,8 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
     <div class="wrap">
       <div class="porque-grid">
         <div class="collage">
-          <img class="a" src="img/custodia-roja.jpg" width="750" height="1000" alt="Custodia expuesta en un sagrario abierto con puertas de ángeles, entre flores" decoding="async" loading="lazy">
-          <img class="b" src="img/capilla-adoracion.jpg" width="750" height="1000" alt="Custodia iluminada entre dos ángeles dorados en la capilla, de noche" decoding="async" loading="lazy">
+          <img class="a" src="img/hermanas.jpg" width="900" height="1200" alt="Cuatro hermanas de Communio Sanctorum sonríen con sus hábitos al atardecer" decoding="async" loading="lazy">
+          <img class="b" src="img/custodia-roja.jpg" width="750" height="1000" alt="Custodia expuesta en un sagrario abierto con puertas de ángeles, entre flores" decoding="async" loading="lazy">
         </div>
         <div class="porque-texto">
           <p class="eyebrow">Por qué vamos</p>
@@ -588,7 +609,10 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
           </div>
         </li>
         <li class="act">
-          <div class="act-fotos"><img src="img/comunion-enferma.jpg" width="750" height="1000" alt="Una anciana reza junto a una vela antes de recibir la comunión en su casa" decoding="async" loading="lazy"></div>
+          <div class="act-fotos par">
+            <img src="img/comunion-enferma.jpg" width="750" height="1000" alt="Una anciana reza junto a una vela antes de recibir la comunión en su casa" decoding="async" loading="lazy">
+            <img src="img/abuela.jpg" width="1200" height="900" alt="Misioneros y un sacerdote junto a una anciana en su casa de ladrillo" decoding="async" loading="lazy">
+          </div>
           <div class="act-txt">
             <span class="act-tag">Enfermos</span>
             <h3>La comunión, hasta la última casa</h3>
@@ -596,7 +620,7 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
           </div>
         </li>
         <li class="act">
-          <div class="act-fotos"><img src="img/catequesis.jpg" width="750" height="1000" alt="Un misionero habla con varios niños sentados en el césped" decoding="async" loading="lazy"></div>
+          <div class="act-fotos"><img src="img/escuela.jpg" width="1080" height="1160" alt="Misioneros con los alumnos del Centro Escolar Caserío La Laguna, con sus uniformes" decoding="async" loading="lazy"></div>
           <div class="act-txt">
             <span class="act-tag">Catequesis y clases</span>
             <h3>Del Padre nuestro a las mates</h3>
@@ -604,19 +628,25 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
           </div>
         </li>
         <li class="act">
-          <div class="act-fotos"><img src="img/pinata.jpg" width="750" height="1000" alt="Niños esperan su turno para romper una piñata" decoding="async" loading="lazy"></div>
+          <div class="act-fotos par">
+            <img src="img/barro.jpg" width="900" height="1200" alt="Misioneros y niños llenos de barro y empapados, con un balón, tras jugar bajo la lluvia" decoding="async" loading="lazy">
+            <img src="img/pinata.jpg" width="750" height="1000" alt="Niños esperan su turno para romper una piñata" decoding="async" loading="lazy">
+          </div>
           <div class="act-txt">
             <span class="act-tag">Niños</span>
             <h3>La casa, llena de niños</h3>
-            <p>Vienen a la casa donde vivimos y la llenan: juegos, piñatas, catequesis y partidos de fútbol con los chavales del pueblo.</p>
+            <p>Vienen a la casa donde vivimos y la llenan: juegos, piñatas, catequesis y partidos con los chavales del pueblo, aunque llueva a cántaros.</p>
           </div>
         </li>
         <li class="act">
-          <div class="act-fotos"><img src="img/monaguillos.jpg" width="1000" height="750" alt="Misioneros, monaguillos y sacerdote delante del altar" decoding="async" loading="lazy"></div>
+          <div class="act-fotos par">
+            <img src="img/bautizo.jpg" width="1200" height="900" alt="Un sacerdote bautiza a un niño mientras una misionera acompaña a la familia" decoding="async" loading="lazy">
+            <img src="img/monaguillos.jpg" width="1000" height="750" alt="Misioneros, monaguillos y sacerdote delante del altar" decoding="async" loading="lazy">
+          </div>
           <div class="act-txt">
             <span class="act-tag">Con el pueblo</span>
-            <h3>Misa y rosario, todos juntos</h3>
-            <p>Celebramos la misa con la comunidad y rezamos el rosario con la gente. Pronto descubres que su fe nos da mil vueltas.</p>
+            <h3>Misa, rosario y algún bautizo</h3>
+            <p>Celebramos la misa con la comunidad, rezamos el rosario con la gente y, a veces, acompañamos a una familia en un bautizo. Pronto descubres que su fe nos da mil vueltas.</p>
           </div>
         </li>
         <li class="act">
@@ -695,6 +725,9 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
         <button class="m-alta" type="button" aria-label="Ampliar foto"><img src="img/camino-tarde.jpg" width="750" height="1000" alt="Misioneros caminan al atardecer entre árboles, con almohadas y una guitarra" decoding="async" loading="lazy"></button>
         <button class="m-ancha" type="button" aria-label="Ampliar foto"><img src="img/pickup-espana.jpg" width="1000" height="750" alt="Misioneros con camisetas de España en una camioneta" decoding="async" loading="lazy"></button>
         <button class="m-ancha" type="button" aria-label="Ampliar foto"><img src="img/noche-espana.jpg" width="1000" height="750" alt="El grupo con camisetas de España y un sacerdote, de noche" decoding="async" loading="lazy"></button>
+        <button class="m-ancha" type="button" aria-label="Ampliar foto"><img src="img/grupo-monumento.jpg" width="1058" height="1200" alt="El grupo de misioneros con amigos salvadoreños en las escaleras de un monumento" decoding="async" loading="lazy"></button>
+        <button type="button" aria-label="Ampliar foto"><img src="img/capilla-adoracion.jpg" width="750" height="1000" alt="Custodia iluminada entre dos ángeles dorados en la capilla, de noche" decoding="async" loading="lazy"></button>
+        <button type="button" aria-label="Ampliar foto"><img src="img/pickup-abrazo.jpg" width="1000" height="750" alt="Dos misioneras se abrazan riendo en una camioneta" decoding="async" loading="lazy"></button>
       </div>
     </div>
   </section>
@@ -760,11 +793,10 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
   <div class="pie">
     <div class="wrap pie-in">
       <p class="pie-frase">«Y dentro de la capilla, alguien que no se rinde.»</p>
-      <a class="logo" href="#inicio">
-        <svg viewBox="0 0 18 22" aria-hidden="true"><path fill="currentColor" d="M7 0h4v6h7v4h-7v12H7V10H0V6h7z"/></svg>
-        Misión El Mozote
+      <a class="logo-pie" href="#inicio">
+        <img src="img/logo-rojo.svg" width="250" height="175" alt="Delegación de Misiones · Diócesis de Getafe">
       </a>
-      <span>Delegación de Misiones · Diócesis de Getafe</span>
+      <span class="pie-mision"><strong>Misión El Mozote</strong> · Jóvenes de la diócesis de Getafe en El Salvador</span>
     </div>
   </div>
 </footer>
