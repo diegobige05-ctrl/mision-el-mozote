@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Misión El Mozote</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Jóvenes de la diócesis de Getafe de misión en El Mozote, El Salvador.">
+<meta name="description" content="Jóvenes de la diócesis de Getafe que cada verano nos vamos de misión a El Mozote, en El Salvador.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
-/* Layout: portada a sangre con tríptico de fotos; secciones blancas amplias; franja de paisaje para El Mozote; banda azul bandera para el contacto. Un solo tema claro, elegido a propósito. */
+/* Layout: portada a sangre; secciones claras que alternan foto y texto; pausas de foto a sangre entre bloques; banda azul bandera para el contacto. Un solo tema claro, elegido a propósito. */
 :root {
   color-scheme: light;
   --papel: #ffffff;
@@ -151,6 +151,21 @@ h2.titular { font-size: clamp(2.7rem, 8vw, 5.4rem); }
 .cab { display: grid; gap: 18px; margin-bottom: clamp(36px, 5vw, 56px); max-width: 46em; }
 .cab-texto { color: var(--gris); font-size: 1.12rem; max-width: 34em; }
 
+/* Citas: la voz del testimonio, repartida por la página */
+.voz { margin: 0; display: grid; gap: 10px; padding-left: 20px; border-left: 3px solid var(--oro); max-width: 40em; min-width: 0; }
+.voz blockquote { margin: 0; font: italic 400 clamp(1.45rem, 3vw, 2.1rem)/1.2 var(--serif); letter-spacing: -0.01em; color: var(--tinta); }
+.voz figcaption, .frase figcaption, .pausa figcaption {
+  font: 700 .72rem/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--gris);
+}
+.voz-clara blockquote { color: var(--blanco); }
+.voz-clara figcaption { color: rgba(255, 255, 255, .78); }
+.frase { margin: 0; display: grid; gap: 14px; }
+.frase blockquote {
+  margin: 0; max-width: 16em;
+  font: italic 400 clamp(2.1rem, 5.6vw, 4.2rem)/1.05 var(--serif); letter-spacing: -0.012em;
+}
+.frase blockquote span { color: var(--oro); }
+
 /* Quiénes somos */
 .manifiesto {
   margin-top: 26px; max-width: 25em;
@@ -170,14 +185,31 @@ h2.titular { font-size: clamp(2.7rem, 8vw, 5.4rem); }
   font: 800 clamp(2.6rem, 8vw, 5rem)/.9 var(--display); font-stretch: 72%;
 }
 .cifras span { color: var(--gris); font-size: .95rem; }
-.trio { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.trio img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r); }
-.trio img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
-@media (min-width: 800px) {
-  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px; }
-  .trio img, .trio img:first-child { grid-column: auto; aspect-ratio: 4 / 5; }
-  .trio img:nth-child(2) { margin-top: 56px; }
+.nosotros-fotos { margin-top: clamp(40px, 6vw, 64px); display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.nosotros-fotos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); }
+.nosotros-fotos img:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+@media (min-width: 860px) {
+  .nosotros-fotos { grid-template-columns: 1.7fr 1fr 1fr; gap: 16px; }
+  .nosotros-fotos img:first-child { grid-column: auto; aspect-ratio: 1.36; }
 }
+.nosotros-fotos + .voz { margin-top: clamp(40px, 6vw, 64px); }
+
+/* Vídeo */
+.video-sec { padding-top: 0; }
+.video-caja { position: relative; border-radius: var(--r); overflow: hidden; background: var(--tinta); box-shadow: 0 24px 60px -24px rgba(12, 21, 37, .45); }
+.video-caja video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--tinta); }
+.video-enlace { display: block; position: relative; text-decoration: none; color: var(--blanco); }
+.video-enlace img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.video-enlace::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 12, 28, .1), rgba(6, 12, 28, .55)); }
+.video-play {
+  position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 14px;
+  font: 700 1rem/1.2 var(--body); text-align: center; padding: 16px;
+}
+.video-play span:first-child {
+  width: 78px; height: 78px; border-radius: 50%; background: var(--blanco); color: var(--azul);
+  display: grid; place-items: center; box-shadow: 0 10px 30px rgba(6, 12, 28, .35);
+}
+.video-play svg { width: 30px; height: 30px; margin-left: 4px; }
 
 /* El viaje */
 .viaje { background: var(--bruma); padding-block: clamp(72px, 9vw, 112px); }
@@ -194,7 +226,7 @@ h2.titular { font-size: clamp(2.7rem, 8vw, 5.4rem); }
   border-left: 2px dashed var(--punteado);
 }
 .paradas strong { font: 800 clamp(2.3rem, 6vw, 3.8rem)/.9 var(--display); font-stretch: 72%; text-transform: uppercase; }
-.paradas .donde { color: var(--gris); }
+.paradas .donde { color: var(--gris); max-width: 22em; }
 .chip {
   font: 700 .74rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase;
   background: var(--azul); color: var(--blanco); padding: .55em .9em; border-radius: 999px;
@@ -206,6 +238,7 @@ h2.titular { font-size: clamp(2.7rem, 8vw, 5.4rem); }
   .paradas li::before { top: 0; }
   .paradas li:not(:last-child)::after { left: 34px; right: -14px; top: 10px; bottom: auto; border-left: 0; border-top: 2px dashed var(--punteado); }
 }
+.paradas + .voz { margin-top: clamp(44px, 6vw, 72px); }
 
 /* El Mozote */
 .banda-foto {
@@ -239,6 +272,10 @@ h2.titular.gigante { font-size: clamp(4.4rem, 18vw, 12.5rem); line-height: .8; }
 }
 .mozote-cifras span { font-weight: 600; }
 .fuente { grid-column: 1 / -1; margin-top: 10px; font-size: .82rem; color: var(--gris); }
+.esperanza { display: grid; gap: 32px; padding-bottom: clamp(72px, 10vw, 120px); align-items: center; }
+.esperanza img { width: 100%; max-width: 480px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); }
+.esperanza-pie { color: var(--gris); font-size: 1.05rem; max-width: 30em; }
+@media (min-width: 860px) { .esperanza { grid-template-columns: .85fr 1.15fr; gap: 72px; } }
 
 /* Por qué vamos */
 .porque { background: var(--bruma); }
@@ -251,8 +288,9 @@ h2.titular.gigante { font-size: clamp(4.4rem, 18vw, 12.5rem); line-height: .8; }
   border-radius: 14px; border: 6px solid var(--bruma);
 }
 .porque-texto { display: grid; gap: 18px; min-width: 0; }
-.porque-texto p:not(.eyebrow) { color: var(--gris); max-width: 32em; font-size: 1.08rem; }
+.porque-texto > p:not(.eyebrow) { color: var(--gris); max-width: 32em; font-size: 1.08rem; }
 .porque-texto b { color: var(--tinta); }
+.porque-texto .voz { margin-top: 6px; }
 .cita { margin: clamp(64px, 9vw, 112px) 0 0; display: grid; gap: 18px; }
 .cita blockquote {
   margin: 0; max-width: 17em;
@@ -261,78 +299,28 @@ h2.titular.gigante { font-size: clamp(4.4rem, 18vw, 12.5rem); line-height: .8; }
 .cita blockquote span { color: var(--oro); }
 .cita figcaption { font: 700 .78rem/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--gris); }
 
-/* Qué hacemos */
-.bento { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.card {
-  position: relative; isolation: isolate; overflow: hidden; min-width: 0;
-  border-radius: var(--r); aspect-ratio: 3 / 4; background: var(--tinta); color: var(--blanco);
+/* Qué hacemos: foto y texto alternos */
+.actividades { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(48px, 8vw, 96px); }
+.act { display: grid; gap: 20px; align-items: center; }
+.act-fotos { display: grid; gap: 10px; min-width: 0; }
+.act-fotos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
+.act-fotos.par { grid-template-columns: 1fr 1fr; }
+.act-fotos.par img { aspect-ratio: 3 / 4; }
+.act-txt { display: grid; gap: 12px; justify-items: start; min-width: 0; }
+.act-tag {
+  font: 700 .74rem/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--azul);
 }
-.card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-.card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6, 12, 28, 0) 38%, rgba(6, 12, 28, .88) 100%); }
-@media (prefers-reduced-motion: no-preference) { .card:hover img { transform: scale(1.04); } }
-.card-txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px; display: grid; gap: 6px; }
-.card h3 { font: 800 1.35rem/.95 var(--display); font-stretch: 78%; text-transform: uppercase; }
-.card p { font-size: .88rem; line-height: 1.4; color: rgba(255, 255, 255, .88); }
-.card.grande-c { grid-column: 1 / -1; aspect-ratio: 4 / 3.4; }
-.card.grande-c h3 { font-size: clamp(2rem, 6vw, 3.4rem); }
-.card.grande-c p { font-size: 1rem; max-width: 26em; }
-.card.ancha { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
-@media (max-width: 899px) { .card:not(.grande-c):not(.ancha) p { display: none; } }
-.sello {
-  position: absolute; top: 14px; left: 14px;
-  background: var(--oro); color: var(--tinta);
-  font: 700 .72rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase;
-  padding: .6em .9em; border-radius: 999px;
+.act-clave .act-tag { background: var(--oro); color: var(--tinta); padding: .55em .9em; border-radius: 999px; }
+.act h3 { font: 800 clamp(2.1rem, 5.4vw, 3.4rem)/.92 var(--display); font-stretch: 72%; text-transform: uppercase; }
+.act p { color: var(--gris); font-size: 1.08rem; max-width: 30em; }
+@media (min-width: 860px) {
+  .act { grid-template-columns: 1.15fr 1fr; gap: 64px; }
+  .act:nth-child(even) .act-fotos { order: 2; }
+  .act-fotos img { aspect-ratio: 5 / 4; }
 }
-@media (min-width: 900px) {
-  .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 290px; gap: 16px; }
-  .card, .card.ancha, .card.grande-c { aspect-ratio: auto; grid-column: auto; }
-  .card.grande-c { grid-column: span 2; grid-row: span 2; }
-  .card-txt { padding: 22px; }
-  .card.grande-c .card-txt { padding: 32px; }
-  .card h3 { font-size: 1.7rem; }
-  .card p { font-size: .95rem; }
-}
-
-/* La voz de Álvaro, repartida por toda la página */
-.voz { margin: 0; display: grid; gap: 10px; padding-left: 20px; border-left: 3px solid var(--oro); max-width: 40em; min-width: 0; }
-.voz blockquote { margin: 0; font: italic 400 clamp(1.45rem, 3vw, 2.1rem)/1.2 var(--serif); letter-spacing: -0.01em; color: var(--tinta); }
-.voz figcaption { font: 700 .72rem/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--gris); }
-.voz-grande { grid-column: 1 / -1; max-width: 46em; }
-.voz-grande blockquote { font-size: clamp(1.8rem, 4.4vw, 3.2rem); line-height: 1.1; }
-.voz-clara blockquote { color: var(--blanco); }
-.voz-clara figcaption { color: rgba(255, 255, 255, .78); }
-.cifras + .voz, .paradas + .voz { margin-top: clamp(40px, 6vw, 64px); }
-.mozote-texto .voz { margin-top: 8px; }
-.contacto .voz { margin-top: 10px; }
-.pie-frase { flex-basis: 100%; font: italic 400 clamp(1.4rem, 3vw, 1.9rem)/1.2 var(--serif); color: var(--tinta); margin-bottom: 8px; }
-
-/* Vídeo */
-.video-sec { padding-top: 0; }
-.video-caja { position: relative; border-radius: var(--r); overflow: hidden; background: var(--tinta); box-shadow: 0 24px 60px -24px rgba(12, 21, 37, .45); }
-.video-caja video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--tinta); }
-.video-enlace { display: block; position: relative; text-decoration: none; color: var(--blanco); }
-.video-enlace img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.video-enlace::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 12, 28, .1), rgba(6, 12, 28, .55)); }
-.video-play {
-  position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 14px;
-  font: 700 1rem/1.2 var(--body); text-align: center; padding: 16px;
-}
-.video-play span:first-child {
-  width: 78px; height: 78px; border-radius: 50%; background: var(--blanco); color: var(--azul);
-  display: grid; place-items: center; box-shadow: 0 10px 30px rgba(6, 12, 28, .35);
-}
-.video-play svg { width: 30px; height: 30px; margin-left: 4px; }
 
 /* Testimonio */
 .testimonio { background: var(--bruma); }
-.frase { margin: 0 0 clamp(40px, 6vw, 64px); display: grid; gap: 14px; }
-.frase blockquote {
-  margin: 0; max-width: 16em;
-  font: italic 400 clamp(2.1rem, 5.8vw, 4.4rem)/1.05 var(--serif); letter-spacing: -0.012em;
-}
-.frase blockquote span { color: var(--oro); }
-.frase figcaption { color: var(--gris); font-size: 1.05rem; max-width: 34em; }
 .momentos { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .momentos li { display: grid; gap: 16px; align-content: start; min-width: 0; }
 .momentos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); }
@@ -344,9 +332,21 @@ h2.titular.gigante { font-size: clamp(4.4rem, 18vw, 12.5rem); line-height: .8; }
 }
 .leccion p { color: var(--gris); font-size: 1.08rem; }
 .leccion .leccion-cita { font: italic 400 clamp(1.5rem, 3vw, 2rem)/1.2 var(--serif); color: var(--azul); }
-.cierre { margin-top: clamp(48px, 7vw, 80px); display: grid; gap: 12px; justify-items: start; }
-.cierre-frase { font: 800 clamp(2.4rem, 7vw, 4.6rem)/.92 var(--display); font-stretch: 72%; text-transform: uppercase; }
-.cierre-firma { font: 700 .78rem/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--gris); margin-bottom: 10px; }
+
+/* Pausa: foto a sangre con una frase */
+.pausa {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 460px;
+  min-height: clamp(460px, 82svh, 840px);
+  display: flex; align-items: flex-end;
+  background: var(--tinta); color: var(--blanco);
+}
+.pausa > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+.pausa::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6, 12, 28, 0) 35%, rgba(6, 12, 28, .72) 100%); }
+.pausa-texto { margin: 0; display: grid; gap: 14px; padding-block: 56px; }
+.pausa blockquote { margin: 0; max-width: 15em; font: italic 400 clamp(2.2rem, 6vw, 4.6rem)/1.04 var(--serif); letter-spacing: -0.012em; }
+.pausa blockquote span { color: var(--oro); }
+.pausa figcaption { color: rgba(255, 255, 255, .8); }
 
 /* Fotos */
 .mosaico { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 160px; }
@@ -356,10 +356,18 @@ h2.titular.gigante { font-size: clamp(4.4rem, 18vw, 12.5rem); line-height: .8; }
 }
 .mosaico img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 @media (prefers-reduced-motion: no-preference) { .mosaico button:hover img { transform: scale(1.04); } }
+.mosaico .con-pie::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 12, 28, 0) 55%, rgba(6, 12, 28, .62)); pointer-events: none; }
+.pie-foto {
+  position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; text-align: left;
+  font: 600 .82rem/1.25 var(--body); color: var(--blanco);
+}
 .m-grande { grid-column: span 2; grid-row: span 2; }
 .m-alta { grid-row: span 2; }
 .m-ancha { grid-column: span 2; }
-@media (min-width: 900px) { .mosaico { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 220px; gap: 14px; } }
+@media (min-width: 900px) {
+  .mosaico { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 220px; gap: 14px; }
+  .pie-foto { font-size: .9rem; left: 16px; bottom: 14px; }
+}
 
 dialog.visor { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1400px); max-height: 92vh; overflow: visible; }
 dialog.visor::backdrop { background: rgba(6, 12, 28, .9); }
@@ -369,11 +377,19 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
   border: 0; background: var(--papel); color: var(--tinta); font: 700 1.5rem/1 var(--body); cursor: pointer;
 }
 
+/* ¿Te animas? */
+.animate { background: var(--bruma); }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.pasos li { background: var(--papel); border-radius: var(--r); padding: 26px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.pasos strong { font: 800 1.9rem/.95 var(--display); font-stretch: 72%; text-transform: uppercase; color: var(--azul); }
+.pasos span { color: var(--gris); }
+
 /* Contacto */
 .contacto { background: var(--azul); color: var(--blanco); padding-block: clamp(72px, 10vw, 120px); }
 .contacto .eyebrow { color: var(--blanco); }
 .contacto .titular .serif { color: var(--oro); }
 .contacto .cab-texto { color: rgba(255, 255, 255, .86); }
+.contacto .voz { margin-top: 10px; }
 .personas { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .persona { background: var(--papel); color: var(--tinta); border-radius: var(--r); padding: 26px; display: grid; gap: 4px; align-content: start; min-width: 0; }
 .persona h3 { font: 700 1.05rem/1.3 var(--body); color: var(--gris); }
@@ -385,6 +401,7 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
 .franja { height: 24px; background: linear-gradient(180deg, var(--azul) 0 33.4%, var(--papel) 33.4% 66.6%, var(--azul) 66.6% 100%); }
 .pie { padding-block: 36px 44px; }
 .pie-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; color: var(--gris); font-size: .92rem; }
+.pie-frase { flex-basis: 100%; font: italic 400 clamp(1.4rem, 3vw, 1.9rem)/1.2 var(--serif); color: var(--tinta); margin-bottom: 8px; }
 .pie .logo { color: var(--tinta); }
 .pie .logo svg { color: var(--azul); }
 </style>
@@ -424,10 +441,10 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
       <span class="serif">Jesús</span>
       <span>a El Mozote</span>
     </h1>
-    <p class="entrada">Somos jóvenes de la diócesis de Getafe. Cada verano nos vamos un mes de misión a El Salvador.</p>
+    <p class="entrada">Somos jóvenes de la diócesis de Getafe. Cada verano nos vamos un mes de misión a El Salvador, a un pueblo que no se rinde.</p>
     <div class="acciones">
-      <a class="btn btn-blanco" href="#nosotros">Conócenos</a>
-      <a class="btn btn-linea" href="#contacto">Escríbenos</a>
+      <a class="btn btn-blanco" href="#mision">Qué hacemos</a>
+      <a class="btn btn-linea" href="#ven">Quiero ir</a>
     </div>
   </div>
 </header>
@@ -436,21 +453,21 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
   <section class="sec" id="nosotros">
     <div class="wrap">
       <p class="eyebrow">Quiénes somos</p>
-      <p class="manifiesto">Somos <b>unos quince jóvenes</b> de distintas parroquias de la <b>diócesis de Getafe</b>. Con sacerdotes de la diócesis, pasamos un mes en El Salvador para <span class="serif">llevar a Jesús</span> a un pueblo que sigue herido.</p>
+      <p class="manifiesto">Somos <b>unos quince jóvenes</b> de distintas parroquias de la <b>diócesis de Getafe</b>. Con sacerdotes de la diócesis, cada verano nos vamos a El Salvador para <span class="serif">llevar a Jesús</span> a El Mozote, un pueblo que sigue herido.</p>
       <ul class="cifras">
         <li><strong>15</strong><span>jóvenes</span></li>
         <li><strong>18–26</strong><span>años</span></li>
         <li><strong>4</strong><span>semanas de misión</span></li>
       </ul>
+      <div class="nosotros-fotos">
+        <img src="img/grupo-salon.jpg" width="1400" height="1050" alt="Selfi del grupo de misioneros con jóvenes del pueblo en el salón parroquial" decoding="async" loading="lazy">
+        <img src="img/loro.jpg" width="750" height="1000" alt="Una misionera sonríe con un periquito posado en el hombro" decoding="async" loading="lazy">
+        <img src="img/guitarras.jpg" width="750" height="1000" alt="Misioneros tocan la guitarra sentados en una escalera" decoding="async" loading="lazy">
+      </div>
       <figure class="voz">
         <blockquote>«Eso es lo que hacen las misiones. No te dan una experiencia privada que guardas para ti. Te dan una memoria compartida que se puede sostener entre varios.»</blockquote>
-        <figcaption>Álvaro, misionero en El Mozote</figcaption>
+        <figcaption>Testimonio de un misionero</figcaption>
       </figure>
-      <div class="trio">
-        <img src="img/selfie-pickup.jpg" width="1000" height="750" alt="Seis misioneros sonríen en la parte trasera de una camioneta" decoding="async" loading="lazy">
-        <img src="img/guitarras.jpg" width="750" height="1000" alt="Misioneros tocan la guitarra sentados en una escalera" decoding="async" loading="lazy">
-        <img src="img/pickup-abrazo.jpg" width="1000" height="750" alt="Dos misioneras se abrazan riendo en una camioneta" decoding="async" loading="lazy">
-      </div>
     </div>
   </section>
 
@@ -476,13 +493,13 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
         <h2 class="titular">Un mes en <span class="serif">El Salvador</span></h2>
       </div>
       <ol class="paradas">
-        <li><span class="chip">Salida</span><strong>Getafe</strong><span class="donde">Madrid, España</span></li>
-        <li><span class="chip">1 semana</span><strong>Ilopango</strong><span class="donde">Junto a San Salvador, la capital</span></li>
-        <li class="destino"><span class="chip">3 semanas</span><strong>El Mozote</strong><span class="donde">Morazán, al nordeste del país</span></li>
+        <li><span class="chip">Salida</span><strong>Madrid</strong><span class="donde">Desde el aeropuerto de Madrid-Barajas</span></li>
+        <li><span class="chip">1 semana</span><strong>Ilopango</strong><span class="donde">Junto a San Salvador, a orillas del lago más grande del país</span></li>
+        <li class="destino"><span class="chip">3 semanas</span><strong>El Mozote</strong><span class="donde">En Morazán, a unas cuatro horas de la capital</span></li>
       </ol>
       <figure class="voz">
         <blockquote>«El camino ya estaba preparado antes de que yo decidiera caminar.»</blockquote>
-        <figcaption>Álvaro, misionero en El Mozote</figcaption>
+        <figcaption>Un misionero, al volver</figcaption>
       </figure>
     </div>
   </section>
@@ -501,20 +518,22 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
         <p class="eyebrow">Diciembre de 1981</p>
         <p class="grande">Durante la guerra civil, el ejército salvadoreño asesinó a cientos de personas en El Mozote y en los caseríos de alrededor. Mataron a familias enteras.</p>
         <p>Se considera la mayor masacre de la historia reciente de América Latina. Más de cuarenta años después, el pueblo sigue cargando con esa herida.</p>
-        <figure class="voz">
-          <blockquote>«Fui a un sitio donde el suelo tiene memoria.»</blockquote>
-          <figcaption>Álvaro, misionero en El Mozote</figcaption>
-        </figure>
       </div>
       <div class="mozote-cifras">
         <div><strong>988</strong><span>personas asesinadas</span></div>
         <div><strong>558</strong><span>eran niños</span></div>
         <p class="fuente">Censo del Gobierno de El Salvador, 2017</p>
       </div>
-      <figure class="voz voz-grande">
-        <blockquote>«En El Mozote la resurrección es un hecho geográfico. Es que el sitio sigue ahí. Es que la gente sigue ahí. Es que hay niños, y clases, y rosarios los viernes por la noche.»</blockquote>
-        <figcaption>Álvaro, misionero en El Mozote</figcaption>
-      </figure>
+    </div>
+    <div class="wrap esperanza">
+      <img src="img/nino-monumento.jpg" width="750" height="1000" alt="Un niño con gafas de sol sonríe en la plaza; detrás, el muro con los nombres de las víctimas" decoding="async" loading="lazy">
+      <div class="mozote-texto">
+        <figure class="frase">
+          <blockquote><span>«</span>En El Mozote la resurrección es un hecho geográfico. Es que el sitio sigue ahí. Es que la gente sigue ahí.<span>»</span></blockquote>
+          <figcaption>De un misionero en El Mozote</figcaption>
+        </figure>
+        <p class="esperanza-pie">Hoy los niños juegan en la plaza, junto al muro con los nombres de las víctimas. Hay clases, rosarios los viernes por la noche y una capilla donde alguien reza a todas horas.</p>
+      </div>
     </div>
   </section>
 
@@ -528,12 +547,12 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
         <div class="porque-texto">
           <p class="eyebrow">Por qué vamos</p>
           <h2 class="titular">Adoración <span class="serif">día y noche</span></h2>
-          <p>En El Mozote viven las <b>hermanas de Communio Sanctorum</b>. Cuidan una capilla de adoración perpetua, donde Jesús está expuesto a todas horas.</p>
-          <p>Nosotros las ayudamos a sostener la <b>adoración por las noches</b>. Delante del Santísimo rezamos por quienes murieron en la masacre y en reparación por los pecados.</p>
-          <p>Y ellas rezan por los misioneros antes de conocerlos: al grupo de Álvaro lo llevaban dos años encomendando cuando llegó.</p>
+          <p>En El Mozote viven las <b>hermanas de Communio Sanctorum</b>. Cuidan una capilla de <b>adoración perpetua</b>: Jesús expuesto las veinticuatro horas, todos los días del año.</p>
+          <p>Son muy pocas para tantas horas: cada una pasa siete u ocho horas al día ante el Santísimo. Por eso, mientras estamos allí, <b>las noches son nuestras</b>, y ellas pueden dormir.</p>
+          <p>Allí rezamos por quienes murieron en la masacre y en reparación por los pecados.</p>
           <figure class="voz">
             <blockquote>«Para que en el lugar exacto donde ocurrió lo que ocurrió, alguien le diga a Dios: aquí estamos. Todavía aquí.»</blockquote>
-            <figcaption>Álvaro, sobre la adoración perpetua</figcaption>
+            <figcaption>Palabras de un misionero</figcaption>
           </figure>
         </div>
       </div>
@@ -549,35 +568,77 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
       <div class="cab">
         <p class="eyebrow">La misión</p>
         <h2 class="titular">Qué hacemos <span class="serif">allí</span></h2>
-        <p class="cab-texto">Rezamos mucho, y también cantamos, bailamos y jugamos. Es una misión muy alegre.</p>
+        <p class="cab-texto">No vamos a levantar casas ni a repartir material. La misión es más sencilla y más exigente: estar. Rezar con la gente, llamar a su puerta y pasar los días con ellos.</p>
       </div>
-      <ul class="bento">
-        <li class="card grande-c">
-          <img src="img/camino-tarde.jpg" width="750" height="1000" alt="Misioneros caminan al atardecer con almohadas y una guitarra" decoding="async" loading="lazy">
-          <span class="sello">Lo más importante</span>
-          <div class="card-txt"><h3>Adoración nocturna</h3><p>Por turnos, noche tras noche, para que el Santísimo nunca esté solo.</p></div>
+      <ol class="actividades">
+        <li class="act act-clave">
+          <div class="act-fotos"><img src="img/oracion-noche.jpg" width="750" height="1000" alt="Dos misioneros rezan de noche en la iglesia" decoding="async" loading="lazy"></div>
+          <div class="act-txt">
+            <span class="act-tag">Cada noche · Lo más importante</span>
+            <h3>Las noches, con Jesús</h3>
+            <p>Turnos de una hora en la capilla, solos o por parejas, hasta cubrir la noche entera. Mientras el pueblo duerme, alguien sigue rezando por él.</p>
+          </div>
         </li>
-        <li class="card">
-          <img src="img/visita-familia.jpg" width="750" height="1000" alt="Misioneros conversan con una familia junto a su casa" decoding="async" loading="lazy">
-          <div class="card-txt"><h3>Visitas a familias</h3><p>Nos abren la puerta de su casa y nos reciben como a hijos.</p></div>
+        <li class="act">
+          <div class="act-fotos"><img src="img/visita-casa.jpg" width="1200" height="900" alt="Selfi de dos misioneros con una madre y sus hijos en la puerta de su casa" decoding="async" loading="lazy"></div>
+          <div class="act-txt">
+            <span class="act-tag">Puerta a puerta</span>
+            <h3>Llamar a cada casa</h3>
+            <p>Visitamos a los vecinos uno a uno: escuchamos, rezamos con ellos y nos ponemos a su disposición. Te abren su casa como si fueras de la familia.</p>
+          </div>
         </li>
-        <li class="card">
-          <img src="img/catequesis.jpg" width="750" height="1000" alt="Un misionero habla con varios niños sentados en el césped" decoding="async" loading="lazy">
-          <div class="card-txt"><h3>Catequesis</h3><p>Del primer Padre nuestro al rosario entero.</p></div>
+        <li class="act">
+          <div class="act-fotos"><img src="img/comunion-enferma.jpg" width="750" height="1000" alt="Una anciana reza junto a una vela antes de recibir la comunión en su casa" decoding="async" loading="lazy"></div>
+          <div class="act-txt">
+            <span class="act-tag">Enfermos</span>
+            <h3>La comunión, hasta la última casa</h3>
+            <p>Hay enfermos en el pueblo y otros a veinte minutos de selva, cruzando un río. Una señora llevaba ocho años sin salir de casa. Le llevamos a Jesús.</p>
+          </div>
         </li>
-        <li class="card">
-          <img src="img/monaguillos.jpg" width="1000" height="750" alt="Misioneros, monaguillos y sacerdote delante del altar" decoding="async" loading="lazy">
-          <div class="card-txt"><h3>Misas y comunión</h3><p>Llevamos la comunión, con reverencia, a quien no puede salir de casa.</p></div>
+        <li class="act">
+          <div class="act-fotos"><img src="img/catequesis.jpg" width="750" height="1000" alt="Un misionero habla con varios niños sentados en el césped" decoding="async" loading="lazy"></div>
+          <div class="act-txt">
+            <span class="act-tag">Catequesis y clases</span>
+            <h3>Del Padre nuestro a las mates</h3>
+            <p>Catequesis para niños y jóvenes, y clases de lo que haga falta: matemáticas, guitarra… Si hay colegio, pasamos a visitarlo cada día.</p>
+          </div>
         </li>
-        <li class="card">
-          <img src="img/pinata.jpg" width="750" height="1000" alt="Niños esperan su turno para romper una piñata" decoding="async" loading="lazy">
-          <div class="card-txt"><h3>Con los niños</h3><p>Juegos y piñatas, y ganarse su atención para rezar juntos.</p></div>
+        <li class="act">
+          <div class="act-fotos"><img src="img/pinata.jpg" width="750" height="1000" alt="Niños esperan su turno para romper una piñata" decoding="async" loading="lazy"></div>
+          <div class="act-txt">
+            <span class="act-tag">Niños</span>
+            <h3>La casa, llena de niños</h3>
+            <p>Vienen a la casa donde vivimos y la llenan: juegos, piñatas, catequesis y partidos de fútbol con los chavales del pueblo.</p>
+          </div>
         </li>
-        <li class="card ancha">
-          <img src="img/bailes.jpg" width="1000" height="750" alt="Niñas con vestidos típicos salvadoreños bailan junto a las misioneras" decoding="async" loading="lazy">
-          <div class="card-txt"><h3>Cantar, bailar y jugar</h3><p>Guitarras, bailes típicos y una alegría que se contagia.</p></div>
+        <li class="act">
+          <div class="act-fotos"><img src="img/monaguillos.jpg" width="1000" height="750" alt="Misioneros, monaguillos y sacerdote delante del altar" decoding="async" loading="lazy"></div>
+          <div class="act-txt">
+            <span class="act-tag">Con el pueblo</span>
+            <h3>Misa y rosario, todos juntos</h3>
+            <p>Celebramos la misa con la comunidad y rezamos el rosario con la gente. Pronto descubres que su fe nos da mil vueltas.</p>
+          </div>
         </li>
-      </ul>
+        <li class="act">
+          <div class="act-fotos"><img src="img/bailes.jpg" width="1000" height="750" alt="Niñas con vestidos típicos salvadoreños bailan junto a las misioneras" decoding="async" loading="lazy"></div>
+          <div class="act-txt">
+            <span class="act-tag">Fiesta</span>
+            <h3>Guitarras, bailes y alegría</h3>
+            <p>Canciones con guitarra, bailes típicos con vestidos de colores y una alegría que se contagia. Allí se celebra todo.</p>
+          </div>
+        </li>
+        <li class="act">
+          <div class="act-fotos par">
+            <img src="img/cocina.jpg" width="750" height="1000" alt="Dos misioneros cocinan en la cocina de la casa" decoding="async" loading="lazy">
+            <img src="img/ensalada.jpg" width="750" height="1000" alt="Dos misioneros sonríen con una gran fuente de ensalada" decoding="async" loading="lazy">
+          </div>
+          <div class="act-txt">
+            <span class="act-tag">Vida en comunidad</span>
+            <h3>Un mes bajo el mismo techo</h3>
+            <p>Cocinamos, fregamos, rezamos y nos reímos juntos. Se vuelve a casa con quince amigos más.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -586,12 +647,11 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
       <div class="cab">
         <p class="eyebrow">Testimonio</p>
         <h2 class="titular">Lo que se vive <span class="serif">allí</span></h2>
-        <p class="cab-texto">Álvaro fue de misión a El Mozote hace dos años. Sus palabras acompañan toda esta página. Aquí van tres momentos que se trajo de vuelta.</p>
+        <p class="cab-texto">Álvaro fue de misión a El Mozote hace dos años. Estos son tres momentos que se trajo de vuelta.</p>
       </div>
-
       <ul class="momentos">
         <li>
-          <img src="img/catequesis.jpg" width="750" height="1000" alt="Un misionero habla con varios niños sentados en el césped" decoding="async" loading="lazy">
+          <img src="img/nino-dormido.jpg" width="750" height="1000" alt="Un misionero sostiene en brazos a un niño dormido" decoding="async" loading="lazy">
           <p>«Un niño que la semana anterior no sabía rezar un Padre nuestro y la semana siguiente lo recita entero, despacio, con los ojos entrecerrados por la concentración.»</p>
         </li>
         <li>
@@ -599,11 +659,10 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
           <p>«Una señora que te abre la puerta de su casa, que tiene poco más que cuatro paredes y la certeza de que Dios existe, y te da de comer como si fueses su hijo.»</p>
         </li>
         <li>
-          <img src="img/capilla-adoracion.jpg" width="750" height="1000" alt="La custodia iluminada en la capilla de adoración, de noche" decoding="async" loading="lazy">
+          <img src="img/selva.jpg" width="1050" height="1400" alt="Vegetación de la selva a contraluz al amanecer" decoding="async" loading="lazy">
           <p>«Una noche en la capilla de adoración perpetua, con la lluvia golpeando el tejado […], de repente un silencio que no se parece a ningún otro.»</p>
         </li>
       </ul>
-
       <div class="leccion">
         <p>No es una misión de cosas espectaculares. Es estar disponibles cada día: dar bien una catequesis, acompañar a un mayor, llevar la comunión con cariño. Y descubrir que la gente de El Mozote, con su fe y su alegría, nos da mucho más de lo que llevamos.</p>
         <p class="leccion-cita">«Éramos nosotros los que necesitábamos ir.»</p>
@@ -611,24 +670,47 @@ dialog.visor img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; 
     </div>
   </section>
 
-  <section class="sec" id="fotos" style="padding-top: 0">
+  <section class="pausa" aria-label="Atardecer en Morazán">
+    <img src="img/atardecer.jpg" width="1200" height="1600" alt="Atardecer sobre las montañas de Morazán" decoding="async" loading="lazy">
+    <figure class="wrap pausa-texto">
+      <blockquote><span>«</span>Eso es lo que fui a ver este verano. Eso es lo que os invito a ver.<span>»</span></blockquote>
+      <figcaption>Testimonio de la misión</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="fotos">
     <div class="wrap">
       <div class="cab">
         <p class="eyebrow">Fotos</p>
-        <h2 class="titular">La última <span class="serif">misión</span></h2>
-        <figure class="voz">
-          <blockquote>«Eso es lo que fui a ver este verano. Eso es lo que os invito a ver.»</blockquote>
-          <figcaption>Álvaro, misionero en El Mozote</figcaption>
-        </figure>
+        <h2 class="titular">La misión, <span class="serif">en fotos</span></h2>
       </div>
       <div class="mosaico">
-        <button class="m-grande" type="button" aria-label="Ampliar foto"><img src="img/iglesia-final.jpg" width="1000" height="750" alt="El grupo de misioneros con sacerdotes y una religiosa delante del altar" decoding="async" loading="lazy"></button>
-        <button class="m-alta" type="button" aria-label="Ampliar foto"><img src="img/guitarras.jpg" width="750" height="1000" alt="Misioneros tocan la guitarra en una escalera" decoding="async" loading="lazy"></button>
+        <button class="m-grande con-pie" type="button" aria-label="Ampliar foto"><img src="img/iglesia-final.jpg" width="1000" height="750" alt="El grupo de misioneros con sacerdotes y una religiosa delante del altar" decoding="async" loading="lazy"><span class="pie-foto">Todo el grupo, con los sacerdotes</span></button>
+        <button class="m-alta con-pie" type="button" aria-label="Ampliar foto"><img src="img/policia-guitarra.jpg" width="750" height="1000" alt="Un policía toca la guitarra en un balcón con vistas a las montañas" decoding="async" loading="lazy"><span class="pie-foto">Hasta la policía se arranca con la guitarra</span></button>
+        <button class="m-alta con-pie" type="button" aria-label="Ampliar foto"><img src="img/mariposa.jpg" width="750" height="1000" alt="Una mariposa nocturna gigante de alas rojizas en un tronco" decoding="async" loading="lazy"><span class="pie-foto">Vecinas de la selva</span></button>
+        <button class="m-ancha con-pie" type="button" aria-label="Ampliar foto"><img src="img/grupo-jovenes.jpg" width="1000" height="750" alt="Misioneros y jóvenes salvadoreños posan juntos por la noche" decoding="async" loading="lazy"><span class="pie-foto">Con los jóvenes del pueblo</span></button>
+        <button type="button" aria-label="Ampliar foto"><img src="img/nino-fogon.jpg" width="750" height="1000" alt="Un niño junto a una cocina de leña en el patio de su casa" decoding="async" loading="lazy"></button>
+        <button class="con-pie" type="button" aria-label="Ampliar foto"><img src="img/playa.jpg" width="750" height="1000" alt="Playa de arena negra con palmeras en la costa del Pacífico" decoding="async" loading="lazy"><span class="pie-foto">Arena volcánica del Pacífico</span></button>
         <button class="m-alta" type="button" aria-label="Ampliar foto"><img src="img/sendero.jpg" width="750" height="1000" alt="Un campesino, un niño y dos misioneros caminan por un sendero en el bosque" decoding="async" loading="lazy"></button>
-        <button class="m-ancha" type="button" aria-label="Ampliar foto"><img src="img/grupo-jovenes.jpg" width="1000" height="750" alt="Misioneros y jóvenes salvadoreños posan juntos por la noche" decoding="async" loading="lazy"></button>
-        <button type="button" aria-label="Ampliar foto"><img src="img/pickup-espana.jpg" width="1000" height="750" alt="Misioneros con camisetas de España en una camioneta" decoding="async" loading="lazy"></button>
-        <button type="button" aria-label="Ampliar foto"><img src="img/noche-espana.jpg" width="1000" height="750" alt="El grupo con camisetas de España y un sacerdote, de noche" decoding="async" loading="lazy"></button>
+        <button class="m-alta" type="button" aria-label="Ampliar foto"><img src="img/camino-tarde.jpg" width="750" height="1000" alt="Misioneros caminan al atardecer entre árboles, con almohadas y una guitarra" decoding="async" loading="lazy"></button>
+        <button class="m-ancha" type="button" aria-label="Ampliar foto"><img src="img/pickup-espana.jpg" width="1000" height="750" alt="Misioneros con camisetas de España en una camioneta" decoding="async" loading="lazy"></button>
+        <button class="m-ancha" type="button" aria-label="Ampliar foto"><img src="img/noche-espana.jpg" width="1000" height="750" alt="El grupo con camisetas de España y un sacerdote, de noche" decoding="async" loading="lazy"></button>
       </div>
+    </div>
+  </section>
+
+  <section class="sec animate" id="ven">
+    <div class="wrap">
+      <div class="cab">
+        <p class="eyebrow">¿Te animas?</p>
+        <h2 class="titular">El próximo verano, <span class="serif">tú</span></h2>
+        <p class="cab-texto">No hace falta tenerlo todo claro. Hace falta querer ir.</p>
+      </div>
+      <ul class="pasos">
+        <li><strong>Quién</strong><span>Jóvenes de parroquias de la diócesis de Getafe, con vida de fe y enviados por su parroquia.</span></li>
+        <li><strong>Preparación</strong><span>Un encuentro de formación al mes, de diciembre a junio, con la Delegación de Misiones.</span></li>
+        <li><strong>Cuándo</strong><span>Un mes en verano: una semana en Ilopango y tres en El Mozote.</span></li>
+      </ul>
     </div>
   </section>
 
